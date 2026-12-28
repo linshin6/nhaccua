@@ -13,6 +13,12 @@
   code{word-break:break-all;background:#0e1411;padding:2px 6px;border-radius:6px}
   a.btn{display:inline-block;margin-top:16px;background:#2ecc71;color:#0e1411;
         font-weight:700;text-decoration:none;padding:12px 20px;border-radius:999px}
+  button.btn{display:inline-block;margin-top:16px;margin-left:8px;background:#e8c96a;
+        color:#0e1411;font-weight:700;border:0;font-size:16px;cursor:pointer;
+        padding:12px 20px;border-radius:999px}
+  textarea#codebox{width:100%;box-sizing:border-box;margin-top:12px;background:#0e1411;
+        color:#f2f0e9;border:1px solid #2a3a30;border-radius:8px;padding:10px;
+        font-family:monospace;font-size:13px;word-break:break-all}
   .muted{color:#9fb3a8;font-size:14px}
   .err{color:#ff6b6b}
 </style>
@@ -23,8 +29,13 @@
   <p id="msg">Đang quay lại ứng dụng…</p>
   <p id="detail" class="muted"></p>
   <a id="open" class="btn" href="#" style="display:none">Mở ứng dụng Test Muse</a>
-  <p class="muted">Nếu ứng dụng không tự mở, bấm nút trên. Trang này chỉ chuyển
-  mã đăng nhập về ứng dụng trên máy của bạn, không lưu trữ gì.</p>
+  <button id="copy" class="btn" type="button" style="display:none">Sao chép mã đăng nhập</button>
+  <textarea id="codebox" rows="3" readonly style="display:none"></textarea>
+  <p id="copystatus" class="muted"></p>
+  <p class="muted">Nếu ứng dụng không tự mở, bấm nút mở ứng dụng. Vẫn không mở
+  được thì bấm Sao chép mã đăng nhập, quay lại ứng dụng Test Muse, dán mã vào
+  ô Dán auth code thủ công rồi bấm Nhận mã. Trang này chỉ chuyển mã đăng nhập
+  về ứng dụng trên máy của bạn, không lưu trữ gì.</p>
 </div>
 <script>
 (function () {
@@ -37,6 +48,9 @@
   var msg = document.getElementById('msg');
   var detail = document.getElementById('detail');
   var open = document.getElementById('open');
+  var copyBtn = document.getElementById('copy');
+  var codebox = document.getElementById('codebox');
+  var copystatus = document.getElementById('copystatus');
 
   var deep = 'intent://callback'
     + '?code=' + encodeURIComponent(code)
@@ -56,10 +70,33 @@
     msg.textContent = 'Đăng nhập TikTok thành công, đang quay lại ứng dụng…';
     detail.innerHTML = 'Mã đăng nhập (auth code): <code></code>';
     detail.querySelector('code').textContent = code;
+    copyBtn.style.display = 'inline-block';
+    codebox.value = code;
+    codebox.style.display = 'block';
   } else {
     msg.textContent = 'Không nhận được mã đăng nhập.';
     detail.textContent = 'Hãy quay lại ứng dụng và thử đăng nhập lại.';
   }
+
+  copyBtn.addEventListener('click', function () {
+    function fallback() {
+      codebox.style.display = 'block';
+      codebox.focus();
+      codebox.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      copystatus.textContent = ok
+        ? 'Đã sao chép mã. Quay lại ứng dụng Test Muse, dán vào ô Dán auth code thủ công rồi bấm Nhận mã.'
+        : 'Trình duyệt chặn sao chép tự động. Mã đã được chọn sẵn trong ô trên, hãy sao chép thủ công rồi dán vào ứng dụng.';
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).then(function () {
+        copystatus.textContent = 'Đã sao chép mã. Quay lại ứng dụng Test Muse, dán vào ô Dán auth code thủ công rồi bấm Nhận mã.';
+      }, fallback);
+    } else {
+      fallback();
+    }
+  });
 
   if (code || error) {
     setTimeout(function () { window.location.href = deep; }, 600);
