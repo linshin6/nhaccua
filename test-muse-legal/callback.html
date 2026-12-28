@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test Muse — Đăng nhập TikTok</title>
+<style>
+  body{font-family:system-ui,-apple-system,sans-serif;background:#0e1411;color:#f2f0e9;
+       margin:0;padding:24px;line-height:1.5}
+  .card{max-width:520px;margin:8vh auto;background:#18211c;border:1px solid #2a3a30;
+        border-radius:16px;padding:24px}
+  h1{font-size:20px;color:#e8c96a;margin:0 0 8px}
+  code{word-break:break-all;background:#0e1411;padding:2px 6px;border-radius:6px}
+  a.btn{display:inline-block;margin-top:16px;background:#2ecc71;color:#0e1411;
+        font-weight:700;text-decoration:none;padding:12px 20px;border-radius:999px}
+  .muted{color:#9fb3a8;font-size:14px}
+  .err{color:#ff6b6b}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>Test Muse</h1>
+  <p id="msg">Đang quay lại ứng dụng…</p>
+  <p id="detail" class="muted"></p>
+  <a id="open" class="btn" href="#" style="display:none">Mở ứng dụng Test Muse</a>
+  <p class="muted">Nếu ứng dụng không tự mở, bấm nút trên. Trang này chỉ chuyển
+  mã đăng nhập về ứng dụng trên máy của bạn, không lưu trữ gì.</p>
+</div>
+<script>
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  var code = params.get('code') || '';
+  var state = params.get('state') || '';
+  var scopes = params.get('scopes') || '';
+  var error = params.get('error') || '';
+  var errorDescription = params.get('error_description') || '';
+  var msg = document.getElementById('msg');
+  var detail = document.getElementById('detail');
+  var open = document.getElementById('open');
+
+  var deep = 'testmuse://callback'
+    + '?code=' + encodeURIComponent(code)
+    + '&state=' + encodeURIComponent(state)
+    + '&scopes=' + encodeURIComponent(scopes)
+    + '&error=' + encodeURIComponent(error)
+    + '&error_description=' + encodeURIComponent(errorDescription);
+
+  open.href = deep;
+  open.style.display = 'inline-block';
+
+  if (error) {
+    msg.innerHTML = '<span class="err">Đăng nhập không thành công.</span>';
+    detail.textContent = error + (errorDescription ? ' — ' + errorDescription : '');
+  } else if (code) {
+    msg.textContent = 'Đăng nhập TikTok thành công, đang quay lại ứng dụng…';
+    detail.innerHTML = 'Mã đăng nhập (auth code): <code></code>';
+    detail.querySelector('code').textContent = code;
+  } else {
+    msg.textContent = 'Không nhận được mã đăng nhập.';
+    detail.textContent = 'Hãy quay lại ứng dụng và thử đăng nhập lại.';
+  }
+
+  if (code || error) {
+    setTimeout(function () { window.location.href = deep; }, 600);
+  }
+})();
+</script>
+</body>
+</html>
