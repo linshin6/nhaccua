@@ -38,12 +38,13 @@
   var detail = document.getElementById('detail');
   var open = document.getElementById('open');
 
-  var deep = 'testmuse://callback'
+  var deep = 'intent://callback'
     + '?code=' + encodeURIComponent(code)
     + '&state=' + encodeURIComponent(state)
     + '&scopes=' + encodeURIComponent(scopes)
     + '&error=' + encodeURIComponent(error)
-    + '&error_description=' + encodeURIComponent(errorDescription);
+    + '&error_description=' + encodeURIComponent(errorDescription)
+    + '#Intent;scheme=testmuse;package=com.minh.autoxulab;end';
 
   open.href = deep;
   open.style.display = 'inline-block';
