@@ -219,14 +219,40 @@ footer a:hover{color:#fff;text-decoration:underline}
 .cart-item .remove{display:block;margin-top:8px;background:none;border:none;color:var(--muted);font-size:13px;text-decoration:underline;padding:4px 0;min-height:32px}
 .cart-empty{text-align:center;color:var(--muted);padding:48px 10px}
 .cart-empty b{color:var(--ink);display:block;font-size:16.5px;margin-bottom:6px}
-.drawer-foot{border-top:1.5px solid var(--ink);padding:16px 20px calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:var(--card)}
-.drawer-foot textarea{width:100%;border:1.5px solid var(--line2);border-radius:var(--radius);padding:10px 12px;min-height:58px;resize:vertical;font-size:14.5px;background:#fff;margin-bottom:12px}
-.total-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px}
+.drawer-foot{border-top:1.5px solid var(--ink);padding:14px 20px calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:var(--card)}
+.total-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2px}
 .total-row .sum{font-family:"IBM Plex Mono",monospace;font-size:22px;font-weight:600;color:var(--red)}
-.drawer-foot .vat{font-size:12.5px;color:var(--muted);margin:0 0 14px}
-.drawer-foot .btn{width:100%;min-height:50px;font-size:16px}
-.drawer-foot .copy-btn{margin-top:9px}
+.drawer-foot .vat{font-size:12.5px;color:var(--muted);margin:0 0 12px}
+.drawer-foot .btn{width:100%;min-height:54px;font-size:16.5px}
 .drawer-foot .hint{font-size:13px;color:var(--muted);margin:10px 0 0;text-align:center}
+.send-steps{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;list-style:none;margin:0 0 12px;padding:12px 10px;background:#fbf7ec;border:1.5px solid var(--line2);border-radius:var(--radius)}
+.send-steps li{text-align:center;font-size:14.5px;font-weight:600;line-height:1.35}
+.send-steps .n{display:flex;align-items:center;justify-content:center;width:30px;height:30px;margin:0 auto 6px;border-radius:50%;background:var(--red);color:#fff;font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:15px}
+.secondary-row{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:9px}
+.secondary-row .btn{min-height:48px;font-size:15px;padding:8px 10px}
+.send-status{margin:12px 0 0;padding:11px 13px;border-radius:var(--radius);background:#e7f0e9;border:1.5px solid var(--moss);color:var(--moss-d);font-size:15px;font-weight:600;line-height:1.45}
+.send-status.fail{background:#f9e9e6;border-color:var(--red);color:var(--red-d)}
+.copy-fallback{margin-top:12px}
+.copy-fallback label{display:block;font-weight:600;font-size:14.5px;margin-bottom:7px}
+.copy-fallback textarea{width:100%;border:1.5px solid var(--red);border-radius:var(--radius);padding:10px 12px;min-height:150px;font-size:14.5px;background:#fff;resize:vertical}
+.copy-fallback .btn{margin-top:9px}
+
+/* checkout form + order preview */
+.checkout{padding:18px 0 22px}
+.checkout h3{margin:0 0 4px;font-size:16.5px}
+.checkout .sub{margin:0 0 14px;color:var(--muted);font-size:13.5px}
+.field{margin-bottom:12px}
+.field label{display:block;font-weight:600;font-size:14.5px;margin-bottom:6px}
+.field label .req{color:var(--red)}
+.field label .opt{color:var(--muted);font-weight:500;font-size:13px}
+.field input,.field textarea{width:100%;border:1.5px solid var(--line2);border-radius:var(--radius);padding:11px 12px;min-height:48px;font-size:16px;background:#fff;color:var(--ink)}
+.field textarea{min-height:58px;resize:vertical}
+.field input::placeholder,.field textarea::placeholder{color:#9a9e92}
+.field input[aria-invalid="true"]{border-color:var(--red);background:#fdf3f1}
+.field .error{margin:6px 0 0;color:var(--red-d);font-size:14px;font-weight:600;line-height:1.4}
+.preview-box{margin-top:18px}
+.preview-box h3{margin-bottom:4px}
+.order-preview{margin:0;padding:14px;border:1.5px dashed var(--line2);border-radius:var(--radius);background:#fff;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
 
 /* toast + mobile bar */
 .toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,16px);background:var(--ink);color:#f6f1e7;padding:12px 18px;border-radius:var(--radius);font-size:14.5px;font-weight:500;z-index:80;opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center}
@@ -409,8 +435,8 @@ footer a:hover{color:#fff;text-decoration:underline}
       <div>
         <div class="sec-head"><span class="no">04</span><h2>Cách đặt hàng</h2></div>
         <ol class="steps">
-          <li><span class="n">1</span><div><b>Chọn hàng, bỏ vào giỏ</b><p>Lọc theo nhóm hoặc tìm theo tên. Giỏ tự cộng tổng tiền, giá đã gồm VAT.</p></div></li>
-          <li><span class="n">2</span><div><b>Gửi đơn qua Zalo</b><p>Bấm “Gửi đơn qua Zalo” trong giỏ — nội dung đơn được sao chép sẵn, dán vào khung chat là xong.</p></div></li>
+          <li><span class="n">1</span><div><b>Chọn hàng, bỏ vào giỏ</b><p>Lọc theo nhóm hoặc tìm theo tên, rồi điền họ tên, số điện thoại và địa chỉ giao trong giỏ. Giỏ tự cộng tổng tiền, giá đã gồm VAT.</p></div></li>
+          <li><span class="n">2</span><div><b>Sao chép đơn, dán vào Zalo, bấm Gửi</b><p>Bấm nút “Sao chép đơn &amp; mở Zalo” trong giỏ. Zalo sẽ mở ra — nhấn giữ ô nhập tin nhắn, chọn <b>Dán</b>, rồi bấm <b>Gửi</b>. Đơn chỉ đến cửa hàng sau khi bạn bấm Gửi trong Zalo.</p></div></li>
           <li><span class="n">3</span><div><b>Chốt giá và giao hàng</b><p>Cửa hàng xác nhận tồn kho, phí giao và hình thức thanh toán/công nợ trước khi gửi hàng.</p></div></li>
         </ol>
       </div>
@@ -467,14 +493,55 @@ footer a:hover{color:#fff;text-decoration:underline}
     <h2 id="drawer-title">Giỏ hàng</h2>
     <button id="cart-close" type="button" aria-label="Đóng giỏ hàng">✕</button>
   </div>
-  <div class="drawer-body" id="cart-body"></div>
+  <div class="drawer-body">
+    <div id="cart-body"></div>
+    <div class="checkout" id="checkout" hidden>
+      <h3>Thông tin giao hàng</h3>
+      <p class="sub">Điền một lần, lần sau web tự nhớ giúp bạn. Chỉ số điện thoại là bắt buộc.</p>
+      <div class="field">
+        <label for="cust-name">Họ tên <span class="opt">(không bắt buộc)</span></label>
+        <input id="cust-name" type="text" autocomplete="name" placeholder="Ví dụ: Nguyễn Văn A">
+      </div>
+      <div class="field">
+        <label for="cust-phone">Số điện thoại <span class="req">*</span></label>
+        <input id="cust-phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="Ví dụ: 0912 345 678" aria-describedby="phone-error">
+        <p class="error" id="phone-error" role="alert" hidden></p>
+      </div>
+      <div class="field">
+        <label for="cust-address">Địa chỉ giao hàng <span class="opt">(không bắt buộc)</span></label>
+        <input id="cust-address" type="text" autocomplete="street-address" placeholder="Số nhà, đường, phường/xã, tỉnh/thành">
+      </div>
+      <div class="field">
+        <label for="order-note">Ghi chú <span class="opt">(không bắt buộc)</span></label>
+        <textarea id="order-note" placeholder="Tên công ty, yêu cầu xuất hóa đơn, giờ giao…"></textarea>
+      </div>
+      <div class="preview-box">
+        <h3>Nội dung đơn sẽ gửi</h3>
+        <p class="sub">Đây đúng là nội dung được sao chép — bạn không cần gõ lại.</p>
+        <pre class="order-preview" id="order-preview" aria-live="polite"></pre>
+      </div>
+    </div>
+  </div>
   <div class="drawer-foot" id="cart-foot" hidden>
-    <textarea id="order-note" placeholder="Ghi chú thêm (tên công ty, địa chỉ giao, yêu cầu xuất hóa đơn…)"></textarea>
     <div class="total-row"><span>Tổng cộng</span><span class="sum" id="cart-total">0đ</span></div>
     <p class="vat">Đã gồm VAT. Phí giao hàng (nếu có) cửa hàng báo khi xác nhận đơn.</p>
-    <button class="btn red" id="send-zalo" type="button">Gửi đơn qua Zalo</button>
-    <button class="btn copy-btn" id="copy-order" type="button">Sao chép nội dung đơn</button>
-    <p class="hint">Bấm gửi sẽ sao chép sẵn nội dung đơn và mở Zalo — bạn chỉ cần dán (paste) vào khung chat.</p>
+    <ol class="send-steps" aria-label="Ba bước gửi đơn qua Zalo">
+      <li><span class="n">1</span>Bấm nút dưới</li>
+      <li><span class="n">2</span>Dán vào ô chat Zalo</li>
+      <li><span class="n">3</span>Bấm Gửi</li>
+    </ol>
+    <button class="btn red" id="send-zalo" type="button">Sao chép đơn &amp; mở Zalo</button>
+    <div class="secondary-row">
+      <a class="btn" id="send-sms" href="sms:+84559005548">Gửi bằng SMS</a>
+      <button class="btn" id="copy-order" type="button">Sao chép lại đơn</button>
+    </div>
+    <p class="send-status" id="send-status" role="status" aria-live="polite" hidden></p>
+    <div class="copy-fallback" id="copy-fallback" hidden>
+      <label for="fallback-text">Nhấn giữ nội dung đơn bên dưới, chọn Sao chép:</label>
+      <textarea id="fallback-text" readonly></textarea>
+      <a class="btn red" href="https://zalo.me/0559005548" target="_blank" rel="noopener">Mở Zalo để dán đơn</a>
+    </div>
+    <p class="hint">Zalo không cho web điền sẵn tin nhắn nên bạn cần dán nội dung đã sao chép vào khung chat, rồi bấm Gửi.</p>
   </div>
 </aside>
 
@@ -609,11 +676,11 @@ document.getElementById("clear-search").addEventListener("click", function(){
 
 /* toast */
 var toastEl = document.getElementById("toast"), toastTimer = null;
-function toast(msg){
+function toast(msg, ms){
   toastEl.textContent = msg;
   toastEl.classList.add("show");
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 2400);
+  toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, ms || 2400);
 }
 
 /* cart */
@@ -630,9 +697,11 @@ function renderCart(){
   if (!ids.length){
     cartBody.innerHTML = '<div class="cart-empty"><b>Giỏ hàng đang trống</b>Chọn sản phẩm trong catalogue rồi bấm “Thêm vào giỏ”.</div>';
     cartFoot.hidden = true;
+    document.getElementById("checkout").hidden = true;
     return;
   }
   cartFoot.hidden = false;
+  document.getElementById("checkout").hidden = false;
   cartBody.innerHTML = ids.map(function(id){
     var p = byId[id];
     var thumb = p.img ? '<img src="' + p.img + '" alt="' + esc(p.name) + '" loading="lazy" width="58" height="58">' : '<div class="thumb-none">VPP<br>Đức Minh</div>';
@@ -644,9 +713,11 @@ function renderCart(){
       '<div class="line-total">' + fmt(p.price * cart[id]) + "</div></div>";
   }).join("");
   document.getElementById("cart-total").textContent = fmt(cartTotal());
+  updatePreview();
 }
 
 function addToCart(id, btn){
+  if (!Object.keys(cart).length) orderCode = makeOrderCode();
   cart[id] = (cart[id] || 0) + 1;
   renderCart();
   toast("Đã thêm: " + byId[id].name);
@@ -686,41 +757,180 @@ document.getElementById("cart-close").addEventListener("click", closeCart);
 overlay.addEventListener("click", closeCart);
 document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeCart(); });
 
+/* customer info: remembered on this device so returning customers skip retyping */
+var custName = document.getElementById("cust-name");
+var custPhone = document.getElementById("cust-phone");
+var custAddress = document.getElementById("cust-address");
+var orderNote = document.getElementById("order-note");
+var phoneError = document.getElementById("phone-error");
+var previewEl = document.getElementById("order-preview");
+var smsBtn = document.getElementById("send-sms");
+var statusEl = document.getElementById("send-status");
+var fallbackBox = document.getElementById("copy-fallback");
+var fallbackText = document.getElementById("fallback-text");
+var STORAGE_KEY = "ducminh-customer-info";
+
+function makeOrderCode(){
+  return "DM-" + Date.now().toString(36).toUpperCase().slice(-6);
+}
+var orderCode = makeOrderCode();
+
+try {
+  var saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+  if (saved){
+    custName.value = saved.name || "";
+    custPhone.value = saved.phone || "";
+    custAddress.value = saved.address || "";
+    orderNote.value = saved.note || "";
+  }
+} catch (e) {}
+
+function saveCustomerInfo(){
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      name: custName.value.trim(),
+      phone: custPhone.value.trim(),
+      address: custAddress.value.trim(),
+      note: orderNote.value.trim()
+    }));
+  } catch (e) {}
+}
+
 function orderText(){
-  var lines = ["ĐƠN ĐẶT HÀNG — VĂN PHÒNG PHẨM ĐỨC MINH", ""];
+  var lines = [
+    "ĐƠN ĐẶT HÀNG — VĂN PHÒNG PHẨM ĐỨC MINH",
+    "Mã đơn: " + orderCode,
+    "————————"
+  ];
   Object.keys(cart).forEach(function(id, i){
     var p = byId[id];
     lines.push((i + 1) + ". " + p.name + " × " + cart[id] + " = " + fmt(p.price * cart[id]));
   });
-  lines.push("", "Tổng cộng (đã gồm VAT): " + fmt(cartTotal()));
-  var note = document.getElementById("order-note").value.trim();
+  lines.push("————————");
+  lines.push("Tổng cộng (đã gồm VAT): " + fmt(cartTotal()));
+  var name = custName.value.trim(), phone = custPhone.value.trim();
+  var address = custAddress.value.trim(), note = orderNote.value.trim();
+  if (name) lines.push("Họ tên: " + name);
+  if (phone) lines.push("Số điện thoại: " + phone);
+  if (address) lines.push("Địa chỉ giao: " + address);
   if (note) lines.push("Ghi chú: " + note);
   lines.push("", "Nhờ shop xác nhận tồn kho, phí giao và thời gian giao giúp em. Cảm ơn shop!");
   return lines.join("\n");
 }
 
+function updatePreview(){
+  var text = orderText();
+  previewEl.textContent = text;
+  smsBtn.href = "sms:+84559005548?&body=" + encodeURIComponent(text);
+  if (!fallbackBox.hidden) fallbackText.value = text;
+}
+
+function validatePhone(){
+  var raw = custPhone.value.trim();
+  var digits = raw.replace(/[\s.\-()]/g, "");
+  var msg = "";
+  if (!raw) msg = "Bạn nhập số điện thoại để shop gọi xác nhận đơn nhé.";
+  else if (!/^(\+84\d{9}|0\d{9,10})$/.test(digits)) msg = "Số điện thoại chưa đúng — nhập 10 số, ví dụ 0912 345 678.";
+  phoneError.textContent = msg;
+  phoneError.hidden = !msg;
+  custPhone.setAttribute("aria-invalid", msg ? "true" : "false");
+  return !msg;
+}
+
+function requirePhone(){
+  if (validatePhone()) return true;
+  custPhone.focus();
+  custPhone.scrollIntoView({block:"center", behavior:"smooth"});
+  toast("Thiếu số điện thoại — nhập ở ô phía trên rồi bấm lại nhé.");
+  return false;
+}
+
+[custName, custPhone, custAddress, orderNote].forEach(function(el){
+  el.addEventListener("input", function(){
+    saveCustomerInfo();
+    if (el === custPhone && !phoneError.hidden) validatePhone();
+    updatePreview();
+  });
+});
+custPhone.addEventListener("blur", function(){
+  if (custPhone.value.trim()) validatePhone();
+});
+
+function copyTextSync(text){
+  var ta = document.createElement("textarea");
+  ta.value = text;
+  ta.setAttribute("readonly", "");
+  ta.style.position = "fixed";
+  ta.style.top = "0";
+  ta.style.left = "0";
+  ta.style.opacity = "0";
+  ta.style.fontSize = "16px";
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  try { ta.setSelectionRange(0, text.length); } catch (e) {}
+  var ok = false;
+  try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+  document.body.removeChild(ta);
+  return ok;
+}
+
 function copyOrder(done){
   var text = orderText();
-  function fallback(){
-    var ta = document.createElement("textarea");
-    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
-    document.body.appendChild(ta); ta.select();
-    try { document.execCommand("copy"); } catch (e) {}
-    document.body.removeChild(ta);
-    done();
-  }
   if (navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(text).then(done, fallback);
-  } else fallback();
+    navigator.clipboard.writeText(text).then(
+      function(){ done(true, text); },
+      function(){ done(copyTextSync(text), text); }
+    );
+  } else {
+    done(copyTextSync(text), text);
+  }
+}
+
+function showStatus(msg, isFail){
+  statusEl.textContent = msg;
+  statusEl.className = "send-status" + (isFail ? " fail" : "");
+  statusEl.hidden = false;
+}
+
+function showCopyFallback(text){
+  fallbackText.value = text;
+  fallbackBox.hidden = false;
+  showStatus("Chưa sao chép tự động được. Nhấn giữ nội dung đơn bên dưới, chọn Sao chép, rồi bấm “Mở Zalo để dán đơn”.", true);
+  fallbackText.focus();
+  fallbackText.select();
+  fallbackBox.scrollIntoView({block:"center", behavior:"smooth"});
 }
 
 document.getElementById("copy-order").addEventListener("click", function(){
-  copyOrder(function(){ toast("Đã sao chép nội dung đơn — dán vào Zalo để gửi."); });
+  if (!requirePhone()) return;
+  copyOrder(function(ok, text){
+    if (ok){
+      fallbackBox.hidden = true;
+      showStatus("Đã sao chép lại đơn — mở Zalo, nhấn giữ ô nhập tin nhắn, chọn Dán rồi bấm Gửi.", false);
+      toast("Đã sao chép lại đơn — dán vào Zalo rồi bấm Gửi.", 4000);
+    } else showCopyFallback(text);
+  });
 });
+
+smsBtn.addEventListener("click", function(e){
+  updatePreview();
+  if (!requirePhone()) e.preventDefault();
+});
+
 document.getElementById("send-zalo").addEventListener("click", function(){
-  copyOrder(function(){
-    toast("Đã sao chép đơn. Đang mở Zalo — dán nội dung vào khung chat nhé.");
-    window.open("https://zalo.me/0559005548", "_blank", "noopener");
+  if (!requirePhone()) return;
+  copyOrder(function(ok, text){
+    if (ok){
+      fallbackBox.hidden = true;
+      var msg = "Đã sao chép đơn — mở Zalo, nhấn giữ ô nhập tin nhắn, chọn Dán rồi bấm Gửi.";
+      showStatus(msg, false);
+      toast(msg, 5000);
+      window.open("https://zalo.me/0559005548", "_blank", "noopener");
+    } else {
+      showCopyFallback(text);
+      toast("Chưa sao chép tự động được — sao chép nội dung đơn bên dưới nhé.", 4000);
+    }
   });
 });
 
