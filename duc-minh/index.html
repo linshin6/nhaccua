@@ -1,0 +1,724 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Văn Phòng Phẩm Đức Minh — màng bọc thực phẩm, giấy in, bút viết, băng keo, túi rác, đồ vệ sinh và vật tư nhà bếp. Giá đã gồm VAT, giao hàng toàn quốc. Hotline/Zalo 0559.005.548.">
+<link rel="icon" href="data:,">
+<title>Văn Phòng Phẩm Đức Minh — Catalogue &amp; đặt hàng qua Zalo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f6f1e7; --paper2:#efe7d8; --card:#fffdf8; --ink:#20241f; --muted:#5d6359;
+  --line:#d8cfbc; --line2:#c4b99f; --red:#b03327; --red-d:#8f271d; --moss:#2f5b43; --moss-d:#244a36;
+  --mustard:#c98f1f; --radius:6px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:16px;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--mustard);outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.mono{font-family:"IBM Plex Mono",monospace}
+
+/* top strip */
+.topstrip{background:var(--ink);color:#f2ecdd;font-size:13px}
+.topstrip .wrap{display:flex;gap:18px;align-items:center;justify-content:space-between;padding-top:7px;padding-bottom:7px}
+.topstrip .facts{display:flex;gap:18px;flex-wrap:wrap}
+.topstrip b{color:#f0c35c;font-weight:600}
+.topstrip a{text-decoration:none;font-weight:600;white-space:nowrap}
+.topstrip a:hover{text-decoration:underline}
+
+/* header */
+header.site{position:sticky;top:0;z-index:40;background:var(--paper);border-bottom:2px solid var(--ink)}
+.header-row{display:flex;align-items:center;gap:22px;padding:12px 0}
+.wordmark{text-decoration:none;line-height:1.05;flex:none}
+.wordmark small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.wordmark strong{display:block;font-size:27px;font-weight:800;letter-spacing:.01em}
+.wordmark strong span{color:var(--red)}
+nav.main{display:flex;gap:20px;margin-left:8px}
+nav.main a{text-decoration:none;font-weight:600;font-size:15px;padding:8px 2px;border-bottom:3px solid transparent}
+nav.main a:hover{border-bottom-color:var(--red)}
+.header-actions{margin-left:auto;display:flex;align-items:center;gap:10px}
+.searchbox{position:relative}
+.searchbox input{width:230px;height:42px;border:1.5px solid var(--line2);border-radius:var(--radius);background:var(--card);padding:0 36px 0 12px;font-size:14.5px}
+.searchbox input::placeholder{color:#8a8f83}
+.searchbox svg{position:absolute;right:10px;top:50%;transform:translateY(-50%);pointer-events:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:9px 16px;border-radius:var(--radius);border:1.5px solid var(--ink);background:var(--card);color:var(--ink);font-weight:600;font-size:15px;text-decoration:none;transition:background .15s,color .15s}
+.btn:hover{background:var(--paper2)}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn.red:hover{background:var(--red-d)}
+.btn.moss{background:var(--moss);border-color:var(--moss);color:#fff}
+.btn.moss:hover{background:var(--moss-d)}
+.btn .count{background:var(--mustard);color:#241a05;border-radius:99px;min-width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;padding:0 6px}
+.mobile-search{display:none;padding:0 0 12px}
+.mobile-search .searchbox input{width:100%}
+
+/* hero */
+.hero{border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;padding-top:46px;padding-bottom:40px;align-items:center}
+.hero .kicker{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin:0 0 12px}
+.hero h1{font-size:clamp(32px,4.4vw,50px);line-height:1.14;margin:0 0 16px;font-weight:800;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero p.lead{font-size:17.5px;color:#3d423b;margin:0 0 24px;max-width:34em}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:30px}
+.hero-cta .btn{min-height:48px;padding:11px 20px}
+.hero-facts{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--ink)}
+.hero-facts div{padding:12px 14px 2px 0}
+.hero-facts div+div{border-left:1px solid var(--line);padding-left:14px}
+.hero-facts b{display:block;font-size:15.5px}
+.hero-facts span{font-size:13.5px;color:var(--muted)}
+.hero-photos{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:1fr 1fr;gap:12px}
+.hero-photos figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;position:relative}
+.hero-photos figure:first-child{grid-row:span 2}
+.hero-photos img{width:100%;height:100%;object-fit:cover;aspect-ratio:1}
+.hero-photos figure:first-child img{aspect-ratio:auto}
+.hero-photos figcaption{position:absolute;left:0;bottom:0;background:var(--ink);color:#f6f1e7;font-size:12.5px;padding:5px 10px;display:flex;gap:8px;align-items:baseline}
+.hero-photos figcaption b{color:#f0c35c;font-family:"IBM Plex Mono",monospace;font-weight:600}
+
+/* sections */
+section.block{padding:44px 0}
+.sec-head{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:6px}
+.sec-head h2{font-size:clamp(24px,3vw,32px);margin:0;font-weight:800}
+.sec-head .no{font-family:"IBM Plex Mono",monospace;color:var(--red);font-weight:600;font-size:15px}
+.sec-sub{color:var(--muted);margin:0 0 22px;max-width:46em}
+
+/* category tabs */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tabs button{min-height:40px;padding:8px 14px;border:1.5px solid var(--line2);background:transparent;border-radius:99px;font-weight:600;font-size:14.5px;color:var(--ink)}
+.tabs button:hover{border-color:var(--ink)}
+.tabs button[aria-pressed="true"]{background:var(--ink);color:#f6f1e7;border-color:var(--ink)}
+.tabs button .n{font-family:"IBM Plex Mono",monospace;font-size:12px;opacity:.65;margin-left:5px}
+
+/* toolbar */
+.toolbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:20px}
+.toolbar .result{font-size:14.5px;color:var(--muted)}
+.toolbar .result b{color:var(--ink)}
+.toolbar label{margin-left:auto;font-size:14px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.toolbar select{height:40px;border:1.5px solid var(--line2);border-radius:var(--radius);background:var(--card);padding:0 8px;font-size:14.5px;color:var(--ink)}
+
+/* clean catalogue tiles (no watermarked photos) */
+.tile{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;position:relative;border-bottom:1px solid var(--line)}
+.tile svg{width:44%;height:auto;stroke:var(--ink);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:.88}
+.tile .code{position:absolute;top:9px;left:11px;font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600;letter-spacing:.06em;color:rgba(32,36,31,.62)}
+.tile .band{position:absolute;left:0;bottom:0;height:5px;width:100%}
+.tile.mang{background:#f3e3bd}.tile.giay{background:#e6ead9}.tile.keo{background:#f0d9c8}
+.tile.vesinh{background:#d9e6e2}.tile.khac{background:#e3ddcf}
+.tile.mang .band{background:var(--mustard)}.tile.giay .band{background:var(--moss)}
+.tile.keo .band{background:var(--red)}.tile.vesinh .band{background:#3d7a72}.tile.khac .band{background:#8a7a52}
+.hero-board{border:1.5px solid var(--ink);border-radius:var(--radius);background:var(--card);overflow:hidden}
+.hero-board .board-head{display:flex;justify-content:space-between;padding:11px 16px;background:var(--ink);color:#f6f1e7;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.hero-board .board-head span:last-child{color:#f0c35c}
+.board-row{display:grid;grid-template-columns:74px 1fr auto;gap:14px;align-items:center;padding:13px 16px}
+.board-row+.board-row{border-top:1px solid var(--line)}
+.board-row .tile{aspect-ratio:1;border:1px solid var(--line);border-radius:4px}
+.board-row .tile svg{width:58%}
+.board-row .tile .code{display:none}
+.board-row b{display:block;font-size:15.5px;line-height:1.35}
+.board-row small{color:var(--muted);font-size:13px}
+.board-row .bp{font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--red);white-space:nowrap}
+.board-foot{padding:11px 16px;border-top:1px solid var(--line);background:#fbf7ec;font-size:13.5px;color:var(--muted)}
+/* product grid */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);display:flex;flex-direction:column;overflow:hidden}
+.card:hover{border-color:var(--line2)}
+.card .thumb{background:#fff;border-bottom:1px solid #eee5d2}
+.card .thumb img{width:100%;aspect-ratio:1;object-fit:cover}
+.card .body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card .cat{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mustard)}
+.card h3{font-size:15px;line-height:1.4;margin:0;font-weight:600;min-height:2.8em}
+.card .price{font-family:"IBM Plex Mono",monospace;font-size:18px;font-weight:600;color:var(--red);margin-top:auto}
+.card .price small{font-size:12px;color:var(--muted);font-family:"Be Vietnam Pro",sans-serif;font-weight:500}
+.card .add{margin-top:8px;width:100%;min-height:42px;border:none;border-radius:4px;background:var(--moss);color:#fff;font-weight:600;font-size:14.5px}
+.card .add:hover{background:var(--moss-d)}
+.card .add.added{background:var(--ink)}
+.empty{border:1.5px dashed var(--line2);border-radius:var(--radius);padding:40px 20px;text-align:center;color:var(--muted)}
+.empty b{color:var(--ink);display:block;font-size:17px;margin-bottom:6px}
+.empty button{margin-top:14px}
+
+/* price table */
+.table-wrap{border:1.5px solid var(--ink);border-radius:var(--radius);overflow:hidden;background:var(--card)}
+table.prices{width:100%;border-collapse:collapse;font-size:15px}
+table.prices th{text-align:left;background:var(--ink);color:#f6f1e7;padding:11px 16px;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+table.prices td{padding:13px 16px;border-top:1px solid var(--line);vertical-align:middle}
+table.prices tr:nth-child(even) td{background:#fbf7ec}
+table.prices .p{font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--red);white-space:nowrap;text-align:right}
+table.prices th.p{color:#f6f1e7}
+table.prices .act{text-align:right;white-space:nowrap}
+.mini-add{min-height:38px;padding:7px 14px;border:1.5px solid var(--moss);background:transparent;color:var(--moss);border-radius:4px;font-weight:600;font-size:14px}
+.mini-add:hover{background:var(--moss);color:#fff}
+.mini-add.added{background:var(--ink);border-color:var(--ink);color:#fff}
+.table-note{font-size:13.5px;color:var(--muted);margin-top:10px}
+
+/* commitments */
+.commit{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--ink)}
+.commit article{padding:18px 18px 6px 0}
+.commit article+article{border-left:1px solid var(--line);padding-left:18px}
+.commit .no{font-family:"IBM Plex Mono",monospace;color:var(--red);font-weight:600}
+.commit h3{margin:6px 0 6px;font-size:16.5px}
+.commit p{margin:0;color:var(--muted);font-size:14.5px}
+
+/* order steps + contact */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:44px}
+.steps{list-style:none;margin:0;padding:0;counter-reset:step}
+.steps li{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.steps li:first-child{padding-top:2px}
+.steps .n{flex:none;width:34px;height:34px;border:1.5px solid var(--ink);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:"IBM Plex Mono",monospace;font-weight:600}
+.steps b{display:block;margin-bottom:2px}
+.steps p{margin:0;color:var(--muted);font-size:14.5px}
+.contact-box{background:var(--ink);color:#f2ecdd;border-radius:var(--radius);padding:28px}
+.contact-box h3{margin:0 0 6px;font-size:20px}
+.contact-box p{color:#c9c2ae;margin:0 0 18px;font-size:14.5px}
+.contact-box .phone{display:block;font-size:clamp(30px,4vw,40px);font-weight:800;letter-spacing:.01em;text-decoration:none;color:#fff;margin-bottom:18px}
+.contact-box .phone span{color:#f0c35c}
+.contact-box .row{display:flex;gap:10px;flex-wrap:wrap}
+.contact-box .btn{border-color:#f2ecdd;background:transparent;color:#f2ecdd}
+.contact-box .btn:hover{background:#2c312b}
+.contact-box .btn.red{border-color:var(--red);color:#fff}
+.contact-box .btn.red:hover{background:var(--red-d)}
+
+/* footer */
+footer{background:var(--ink);color:#c9c2ae;margin-top:10px}
+footer .wrap{padding-top:38px;padding-bottom:26px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px;padding-bottom:26px;border-bottom:1px solid #3a3f38}
+footer .wordmark strong{color:#fff}
+footer .wordmark small{color:#9aa08f}
+footer p{font-size:14px;max-width:34em}
+footer h4{color:#fff;margin:4px 0 12px;font-size:14px;letter-spacing:.1em;text-transform:uppercase}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:14.5px}
+footer a{text-decoration:none}
+footer a:hover{color:#fff;text-decoration:underline}
+.foot-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:18px;font-size:13px;color:#9aa08f}
+
+/* cart drawer */
+.overlay{position:fixed;inset:0;background:rgba(24,26,22,.55);z-index:60;opacity:0;pointer-events:none;transition:opacity .2s}
+.overlay.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100dvh;width:min(430px,94vw);background:var(--paper);z-index:70;transform:translateX(102%);transition:transform .25s ease;display:flex;flex-direction:column;box-shadow:-12px 0 32px rgba(24,26,22,.25)}
+.drawer.open{transform:none}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:2px solid var(--ink)}
+.drawer-head h2{margin:0;font-size:19px}
+.drawer-head button{width:40px;height:40px;border:1.5px solid var(--line2);background:transparent;border-radius:var(--radius);font-size:18px;line-height:1}
+.drawer-body{flex:1;overflow-y:auto;padding:8px 20px}
+.cart-item{display:grid;grid-template-columns:58px 1fr auto;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);align-items:start}
+.cart-item img{width:58px;height:58px;object-fit:cover;border:1px solid var(--line);border-radius:4px;background:#fff}
+.cart-item .thumb-none{width:58px;height:58px;border:1px solid var(--line);border-radius:4px;background:var(--paper2);display:flex;align-items:center;justify-content:center;font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--muted);text-align:center;padding:4px}
+.cart-item h4{margin:0 0 3px;font-size:14px;line-height:1.4;font-weight:600}
+.cart-item .unit{font-size:13px;color:var(--muted);font-family:"IBM Plex Mono",monospace}
+.qty{display:inline-flex;align-items:center;border:1.5px solid var(--line2);border-radius:4px;margin-top:8px;background:var(--card)}
+.qty button{width:34px;height:34px;border:none;background:transparent;font-size:17px}
+.qty span{min-width:30px;text-align:center;font-family:"IBM Plex Mono",monospace;font-weight:600}
+.cart-item .line-total{font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--red);white-space:nowrap}
+.cart-item .remove{display:block;margin-top:8px;background:none;border:none;color:var(--muted);font-size:13px;text-decoration:underline;padding:4px 0;min-height:32px}
+.cart-empty{text-align:center;color:var(--muted);padding:48px 10px}
+.cart-empty b{color:var(--ink);display:block;font-size:16.5px;margin-bottom:6px}
+.drawer-foot{border-top:1.5px solid var(--ink);padding:16px 20px calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:var(--card)}
+.drawer-foot textarea{width:100%;border:1.5px solid var(--line2);border-radius:var(--radius);padding:10px 12px;min-height:58px;resize:vertical;font-size:14.5px;background:#fff;margin-bottom:12px}
+.total-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px}
+.total-row .sum{font-family:"IBM Plex Mono",monospace;font-size:22px;font-weight:600;color:var(--red)}
+.drawer-foot .vat{font-size:12.5px;color:var(--muted);margin:0 0 14px}
+.drawer-foot .btn{width:100%;min-height:50px;font-size:16px}
+.drawer-foot .copy-btn{margin-top:9px}
+.drawer-foot .hint{font-size:13px;color:var(--muted);margin:10px 0 0;text-align:center}
+
+/* toast + mobile bar */
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,16px);background:var(--ink);color:#f6f1e7;padding:12px 18px;border-radius:var(--radius);font-size:14.5px;font-weight:500;z-index:80;opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.mobile-bar{display:none}
+
+@media (max-width:1020px){
+  nav.main{display:none}
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .commit{grid-template-columns:1fr 1fr}
+  .commit article:nth-child(3){border-left:none;padding-left:0}
+  .hero-grid{grid-template-columns:1fr;gap:30px}
+}
+@media (max-width:680px){
+  .wrap{padding:0 14px}
+  .topstrip .facts span:nth-child(n+2){display:none}
+  .header-row{gap:12px;padding:10px 0}
+  .wordmark strong{font-size:22px}
+  .header-actions .searchbox{display:none}
+  .header-actions .btn.call{display:none}
+  .mobile-search{display:block}
+  .hero-grid{padding-top:30px;padding-bottom:28px}
+  .hero-facts{grid-template-columns:1fr 1fr 1fr}
+  .hero-facts b{font-size:13.5px}
+  .hero-facts span{font-size:12px}
+  .grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .card .body{padding:10px 11px 12px}
+  .card h3{font-size:13.5px}
+  .card .price{font-size:16px}
+  .card .add{font-size:13.5px;min-height:40px}
+  .two-col{grid-template-columns:1fr;gap:30px}
+  .foot-grid{grid-template-columns:1fr;gap:24px}
+  table.prices td,table.prices th{padding:11px 12px}
+  table.prices{font-size:14px}
+  .toolbar label{margin-left:0}
+  body{padding-bottom:calc(64px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .mobile-bar{display:grid;grid-template-columns:1fr 1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--ink);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  .mobile-bar a,.mobile-bar button{min-height:56px;display:flex;align-items:center;justify-content:center;gap:7px;color:#f6f1e7;text-decoration:none;font-weight:600;font-size:15px;background:none;border:none;border-left:1px solid #3a3f38}
+  .mobile-bar a:first-child{border-left:none}
+  .mobile-bar .zalo{background:var(--red)}
+  .mobile-bar .count{background:var(--mustard);color:#241a05;border-radius:99px;min-width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;padding:0 6px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .drawer,.overlay,.toast{transition:none}
+}
+</style>
+</head>
+<body>
+
+<div class="topstrip">
+  <div class="wrap">
+    <div class="facts">
+      <span>Giá trên web <b>đã gồm VAT</b></span>
+      <span>Giao hàng toàn quốc</span>
+      <span>Hỗ trợ công nợ cho công ty</span>
+    </div>
+    <a href="tel:+84559005548">Hotline 24/7: 0559.005.548</a>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap">
+    <div class="header-row">
+      <a class="wordmark" href="#top" aria-label="Văn Phòng Phẩm Đức Minh — về đầu trang">
+        <small>Văn phòng phẩm</small>
+        <strong>ĐỨC <span>MINH</span></strong>
+      </a>
+      <nav class="main" aria-label="Menu chính">
+        <a href="#catalogue">Sản phẩm</a>
+        <a href="#bang-gia">Bảng giá</a>
+        <a href="#cam-ket">Cam kết</a>
+        <a href="#lien-he">Liên hệ</a>
+      </nav>
+      <div class="header-actions">
+        <div class="searchbox">
+          <input type="search" id="search-desktop" placeholder="Tìm màng bọc, giấy A4, bút…" aria-label="Tìm sản phẩm">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5d6359" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </div>
+        <a class="btn call" href="tel:+84559005548">Gọi ngay</a>
+        <button class="btn" id="cart-open" type="button" aria-haspopup="dialog">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.4 12.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 7H6"/></svg>
+          Giỏ hàng <span class="count" id="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-search">
+      <div class="searchbox">
+        <input type="search" id="search-mobile" placeholder="Tìm màng bọc, giấy A4, bút, túi rác…" aria-label="Tìm sản phẩm">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5d6359" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="kicker">Catalogue bán sỉ &amp; lẻ</p>
+        <h1>Văn phòng phẩm và vật tư tiêu hao, <em>giá rõ ngay trên web.</em></h1>
+        <p class="lead">Màng bọc thực phẩm, giấy in, bút viết, băng keo, túi rác, đồ vệ sinh và dụng cụ nhà bếp cho văn phòng, quán ăn và cửa hàng. Chọn hàng, bỏ vào giỏ, gửi đơn qua Zalo — không cần tạo tài khoản.</p>
+        <div class="hero-cta">
+          <a class="btn red" href="#catalogue">Xem catalogue</a>
+          <a class="btn" href="https://zalo.me/0559005548" target="_blank" rel="noopener">Nhắn Zalo hỏi giá sỉ</a>
+        </div>
+        <div class="hero-facts">
+          <div><b>Đã gồm VAT</b><span>Giá niêm yết là giá thanh toán</span></div>
+          <div><b>1 đổi 1</b><span>Nếu lỗi nhà sản xuất</span></div>
+          <div><b>Công nợ</b><span>Hỗ trợ khi công ty thanh toán</span></div>
+        </div>
+      </div>
+      <div class="hero-board" aria-label="Một số mặt hàng thường đặt">
+        <div class="board-head"><span>Hàng thường đặt</span><span>Giá đã gồm VAT</span></div>
+        <div class="board-row"><div class="tile mang"><span class="band"></span><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="34" cy="34" r="17"/><circle cx="34" cy="34" r="6"/><path d="M34 17h44v52H34M78 69l-9-7 9-7"/></svg></div><div><b>Màng bọc thực phẩm King 30×500m</b><small>Cuộn không hộp, dùng cho bếp/quán ăn</small></div><span class="bp">119.000đ</span></div>
+        <div class="board-row"><div class="tile vesinh"><span class="band"></span><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M38 22h24v14H38zM34 36h32l4 46H30zM44 22V12h12v10"/></svg></div><div><b>Găng tay y tế Synmax đen size M</b><small>Hộp dùng trong bếp và vệ sinh</small></div><span class="bp">82.000đ</span></div>
+        <div class="board-row"><div class="tile giay"><span class="band"></span><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M28 14h36l10 12v60H28zM64 14v12h10M38 42h26M38 54h26M38 66h17"/></svg></div><div><b>Giấy in Excel 70gsm, xấp 500 tờ</b><small>Giấy in văn phòng hằng ngày</small></div><span class="bp">58.000đ</span></div>
+        <div class="board-foot">41 mặt hàng chọn lọc trong catalogue bên dưới — cần món khác, nhắn Zalo 0559.005.548.</div>
+      </div>
+    </div>
+  </div>
+
+  <section class="block" id="catalogue">
+    <div class="wrap">
+      <div class="sec-head"><span class="no">01</span><h2>Catalogue sản phẩm</h2></div>
+      <p class="sec-sub">41 mặt hàng chọn lọc thường đặt nhất, lọc theo nhóm hoặc gõ tên ở ô tìm kiếm phía trên. Giá đã gồm VAT; mua số lượng lớn hoặc cần món ngoài catalogue, nhắn Zalo để được báo giá.</p>
+      <div class="tabs" id="tabs" role="group" aria-label="Lọc theo nhóm hàng"></div>
+      <div class="toolbar">
+        <span class="result" id="result-count" aria-live="polite"></span>
+        <label>Sắp xếp
+          <select id="sort">
+            <option value="default">Mặc định</option>
+            <option value="price-asc">Giá thấp → cao</option>
+            <option value="price-desc">Giá cao → thấp</option>
+            <option value="name">Tên A → Z</option>
+          </select>
+        </label>
+      </div>
+      <div class="grid" id="grid"></div>
+      <div class="empty" id="empty" hidden>
+        <b>Không tìm thấy sản phẩm nào</b>
+        Thử gõ ngắn hơn, ví dụ “màng bọc”, “giấy”, “bút” — hoặc nhắn Zalo, hàng chưa kịp lên web vẫn có thể còn trong kho.
+        <br><button class="btn" id="clear-search" type="button">Xóa tìm kiếm, xem tất cả</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="bang-gia" style="padding-top:6px">
+    <div class="wrap">
+      <div class="sec-head"><span class="no">02</span><h2>Hàng văn phòng đặt thường xuyên</h2></div>
+      <p class="sec-sub">Bảng giá nhanh cho các mặt hàng văn phòng hay đặt định kỳ. Bấm “Thêm” để cho vào giỏ như sản phẩm trong catalogue.</p>
+      <div class="table-wrap">
+        <table class="prices">
+          <thead><tr><th>Sản phẩm</th><th class="p">Giá (đã gồm VAT)</th><th class="act"><span class="sr-only" style="position:absolute;left:-9999px">Đặt hàng</span></th></tr></thead>
+          <tbody id="price-table"></tbody>
+        </table>
+      </div>
+      <p class="table-note">Máy hủy giấy và thiết bị văn phòng giá theo từng đợt nhập — nhắn Zalo 0559.005.548 để hỏi giá và tình trạng hàng.</p>
+    </div>
+  </section>
+
+  <section class="block" id="cam-ket" style="padding-top:6px">
+    <div class="wrap">
+      <div class="sec-head"><span class="no">03</span><h2>Cam kết khi mua hàng</h2></div>
+      <p class="sec-sub">Bốn điều giữ nguyên từ chính sách bán hàng của cửa hàng.</p>
+      <div class="commit">
+        <article><span class="no">01</span><h3>Đổi mới nếu lỗi</h3><p>Bảo hành 1 đổi 1 nếu sản phẩm lỗi do nhà sản xuất.</p></article>
+        <article><span class="no">02</span><h3>Đủ mét, đủ cân</h3><p>Hàng đúng tiêu chuẩn, đủ mét, đủ trọng lượng như mô tả; hàng mới 100%.</p></article>
+        <article><span class="no">03</span><h3>Giao toàn quốc</h3><p>Nhận đơn và giao hàng đi các tỉnh; phí vận chuyển báo rõ trước khi chốt đơn.</p></article>
+        <article><span class="no">04</span><h3>Hỗ trợ công nợ</h3><p>Khách công ty được hỗ trợ công nợ, thanh toán khi nhận được chi phí từ công ty.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="lien-he" style="padding-top:6px">
+    <div class="wrap two-col">
+      <div>
+        <div class="sec-head"><span class="no">04</span><h2>Cách đặt hàng</h2></div>
+        <ol class="steps">
+          <li><span class="n">1</span><div><b>Chọn hàng, bỏ vào giỏ</b><p>Lọc theo nhóm hoặc tìm theo tên. Giỏ tự cộng tổng tiền, giá đã gồm VAT.</p></div></li>
+          <li><span class="n">2</span><div><b>Gửi đơn qua Zalo</b><p>Bấm “Gửi đơn qua Zalo” trong giỏ — nội dung đơn được sao chép sẵn, dán vào khung chat là xong.</p></div></li>
+          <li><span class="n">3</span><div><b>Chốt giá và giao hàng</b><p>Cửa hàng xác nhận tồn kho, phí giao và hình thức thanh toán/công nợ trước khi gửi hàng.</p></div></li>
+        </ol>
+      </div>
+      <div class="contact-box">
+        <h3>Liên hệ đặt hàng</h3>
+        <p>Hotline/Zalo hỗ trợ 24/7. Gọi trực tiếp hoặc nhắn Zalo kèm danh sách hàng cần mua để được báo giá nhanh.</p>
+        <a class="phone" href="tel:+84559005548">0559<span>.</span>005<span>.</span>548</a>
+        <div class="row">
+          <a class="btn red" href="https://zalo.me/0559005548" target="_blank" rel="noopener">Chat Zalo</a>
+          <a class="btn" href="tel:+84559005548">Gọi điện</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="wordmark" href="#top"><small>Văn phòng phẩm</small><strong>ĐỨC MINH</strong></a>
+        <p>Chuyên văn phòng phẩm và vật tư tiêu hao cho văn phòng, nhà bếp và cửa hàng: màng bọc thực phẩm, giấy in, bút viết, băng keo, túi rác, đồ vệ sinh. Thương hiệu thường có: King Wrap, Ecook, Synmax, Double A, Idea, Thiên Long, Casio, Epson.</p>
+      </div>
+      <div>
+        <h4>Danh mục</h4>
+        <ul>
+          <li><a href="#catalogue">Catalogue sản phẩm</a></li>
+          <li><a href="#bang-gia">Bảng giá văn phòng</a></li>
+          <li><a href="#cam-ket">Chính sách bán hàng</a></li>
+          <li><a href="#lien-he">Liên hệ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Chính sách</h4>
+        <ul>
+          <li>Giá trên web đã gồm VAT</li>
+          <li>1 đổi 1 nếu lỗi nhà sản xuất</li>
+          <li>Giao hàng toàn quốc</li>
+          <li>Hỗ trợ công nợ cho công ty</li>
+          <li>Hotline/Zalo: <a href="tel:+84559005548">0559.005.548</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© Văn Phòng Phẩm Đức Minh</span>
+      <span>Bản dựng giao diện tham khảo catalogue công khai; giá và tồn kho xác nhận lại khi chốt đơn.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true">
+  <div class="drawer-head">
+    <h2 id="drawer-title">Giỏ hàng</h2>
+    <button id="cart-close" type="button" aria-label="Đóng giỏ hàng">✕</button>
+  </div>
+  <div class="drawer-body" id="cart-body"></div>
+  <div class="drawer-foot" id="cart-foot" hidden>
+    <textarea id="order-note" placeholder="Ghi chú thêm (tên công ty, địa chỉ giao, yêu cầu xuất hóa đơn…)"></textarea>
+    <div class="total-row"><span>Tổng cộng</span><span class="sum" id="cart-total">0đ</span></div>
+    <p class="vat">Đã gồm VAT. Phí giao hàng (nếu có) cửa hàng báo khi xác nhận đơn.</p>
+    <button class="btn red" id="send-zalo" type="button">Gửi đơn qua Zalo</button>
+    <button class="btn copy-btn" id="copy-order" type="button">Sao chép nội dung đơn</button>
+    <p class="hint">Bấm gửi sẽ sao chép sẵn nội dung đơn và mở Zalo — bạn chỉ cần dán (paste) vào khung chat.</p>
+  </div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<nav class="mobile-bar" aria-label="Liên hệ nhanh">
+  <a href="tel:+84559005548">Gọi điện</a>
+  <a class="zalo" href="https://zalo.me/0559005548" target="_blank" rel="noopener">Zalo</a>
+  <button type="button" id="cart-open-mobile">Giỏ hàng <span class="count" id="cart-count-mobile">0</span></button>
+</nav>
+
+<script>
+var PRODUCTS = [{"id": "p0", "name": "Màng bọc thực phẩm King không hộp 30x500m", "price": 119000, "cat": "mang"}, {"id": "p1", "name": "Màng bọc thực phẩm Ecook không hộp 30x500m", "price": 130000, "cat": "mang"}, {"id": "p2", "name": "Màng bọc thực phẩm Ecook có hộp 30x180m", "price": 98000, "cat": "mang"}, {"id": "p3", "name": "Vỉ xốp trắng M6 loại nhỏ (125 cái/cây)", "price": 75000, "cat": "mang"}, {"id": "p4", "name": "Túi ZIPPER 5x7cm", "price": 87000, "cat": "mang"}, {"id": "p5", "name": "Túi rác đen có quai size 50cm (kg)", "price": 34000, "cat": "mang"}, {"id": "p6", "name": "Giấy Color Paper Vàng Chanh 80gsm Xấp 100 tờ", "price": 57000, "cat": "giay"}, {"id": "p7", "name": "Giấy in Excel 70gsm xấp 500 tờ", "price": 58000, "cat": "giay"}, {"id": "p8", "name": "Bao thư A4 lốc 20 cái", "price": 23000, "cat": "giay"}, {"id": "p9", "name": "Bút lông dầu Thiên Long PM04", "price": 9000, "cat": "giay"}, {"id": "p10", "name": "5 cây bút bi mực xanh", "price": 18000, "cat": "giay"}, {"id": "p11", "name": "Bấm kim số 10 Deli", "price": 31000, "cat": "giay"}, {"id": "p12", "name": "Mực con dấu đỏ Horse", "price": 20000, "cat": "giay"}, {"id": "p13", "name": "Dao rọc giấy lớn SDI 0423", "price": 16000, "cat": "giay"}, {"id": "p14", "name": "Kéo văn phòng F160", "price": 17000, "cat": "giay"}, {"id": "p15", "name": "8 cuộn băng keo thông điệp KM (mỗi loại 2 cuộn)", "price": 180000, "cat": "keo"}, {"id": "p16", "name": "Băng keo thông điệp “Combo giá sốc” 30mmx100m", "price": 24000, "cat": "keo"}, {"id": "p17", "name": "Băng keo đỏ 24mmx60m", "price": 10000, "cat": "keo"}, {"id": "p18", "name": "Băng keo trong 48mmx200m", "price": 17000, "cat": "keo"}, {"id": "p19", "name": "Băng keo 2 mặt 48mmx10m", "price": 10000, "cat": "keo"}, {"id": "p20", "name": "Găng tay y tế Synmax màu đen size M", "price": 82000, "cat": "vesinh"}, {"id": "p21", "name": "Bao tay nilon (kg)", "price": 63000, "cat": "vesinh"}, {"id": "p22", "name": "Găng tay cao su Nam Long Size M 30cm", "price": 26000, "cat": "vesinh"}, {"id": "p23", "name": "Thùng rác đạp Duy Tân size Trung", "price": 130000, "cat": "vesinh"}, {"id": "p24", "name": "Thớt nhựa 35x50cm dày 2cm", "price": 325000, "cat": "vesinh"}, {"id": "p25", "name": "Tạp dề nhựa PVC trong suốt", "price": 28000, "cat": "vesinh"}, {"id": "p26", "name": "Dao Kiwi cán nhựa đen 211P", "price": 115000, "cat": "vesinh"}, {"id": "p27", "name": "Khăn lau 30x30cm", "price": 7000, "cat": "vesinh"}, {"id": "p28", "name": "Chổi cỏ cán nhựa", "price": 32000, "cat": "vesinh"}, {"id": "p29", "name": "Bộ Lau Nhà 360° Broom Mop PA-02", "price": 210000, "cat": "vesinh"}, {"id": "p30", "name": "Giấy vệ sinh An Khang AKC500", "price": 40000, "cat": "vesinh"}, {"id": "p31", "name": "Nước rửa chén Gift 800gr", "price": 26000, "cat": "vesinh"}, {"id": "p32", "name": "Nước lau sàn Gift túi 3.6kg", "price": 76000, "cat": "vesinh"}, {"id": "p33", "name": "Nước rửa tay Lifebuoy chai 450gr", "price": 80000, "cat": "vesinh"}, {"id": "p34", "name": "Nước tẩy bồn cầu Vim chai 500ml", "price": 30000, "cat": "vesinh"}, {"id": "p35", "name": "Ổ khoá số chữ U", "price": 95000, "cat": "khac"}, {"id": "p36", "name": "Thùng rác nhựa 240L (73cm×58cm×108cm)", "price": 750000, "cat": "khac"}, {"id": "p37", "name": "Dao Zebra 100269 (D31cm x R8cm)", "price": 375000, "cat": "khac"}, {"id": "p38", "name": "Kéo SK5 23cm", "price": 61000, "cat": "khac"}, {"id": "p39", "name": "Gắp inox 25cm", "price": 10000, "cat": "khac"}, {"id": "p40", "name": "Bình xịt tưới rau 2L", "price": 66000, "cat": "khac"}];
+var TABLE_ITEMS = [
+  {id:"t1", name:"Giấy in A4 Double A 70gsm (xấp 500 tờ)", price:66000, cat:"giay"},
+  {id:"t2", name:"Giấy in A4 Idea 70gsm (xấp 500 tờ)", price:62000, cat:"giay"},
+  {id:"t3", name:"Bút bi Thiên Long TL-079", price:5000, cat:"giay"},
+  {id:"t4", name:"Bút bi Thiên Long TL-027", price:6000, cat:"giay"},
+  {id:"t5", name:"Máy tính Casio FX-991ES Plus 2nd Edition", price:550000, cat:"khac"}
+];
+var CATS = [
+  {key:"all", label:"Tất cả"},
+  {key:"mang", label:"Màng & bao bì"},
+  {key:"giay", label:"Giấy & bút viết"},
+  {key:"keo", label:"Băng keo & đóng gói"},
+  {key:"vesinh", label:"Vệ sinh & nhà bếp"},
+  {key:"khac", label:"Dụng cụ khác"}
+];
+var ICONS = {
+  mang:'<circle cx="34" cy="34" r="17"/><circle cx="34" cy="34" r="6"/><path d="M34 17h44v52H34M78 69l-9-7 9-7"/>',
+  giay:'<path d="M28 14h36l10 12v60H28zM64 14v12h10M38 42h26M38 54h26M38 66h17"/>',
+  keo:'<circle cx="42" cy="50" r="27"/><circle cx="42" cy="50" r="11"/><path d="M62 32l20-12v22l-14 6"/>',
+  vesinh:'<path d="M40 30h20l-3-12h14M42 30v10M34 40h32l4 44H30zM44 58h12"/>',
+  khac:'<path d="M22 38l28-14 28 14v30L50 82 22 68zM22 38l28 14 28-14M50 52v30"/>'
+};
+var CAT_LABEL = {};
+CATS.forEach(function(c){ CAT_LABEL[c.key] = c.label; });
+var ALL = PRODUCTS.concat(TABLE_ITEMS);
+var byId = {};
+ALL.forEach(function(p){ byId[p.id] = p; });
+
+var state = { cat:"all", query:"", sort:"default" };
+var cart = {}; /* id -> qty */
+
+function fmt(n){ return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".") + "đ"; }
+function norm(s){
+  return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").trim();
+}
+function esc(s){
+  return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+/* tabs */
+var tabsEl = document.getElementById("tabs");
+CATS.forEach(function(c){
+  var n = c.key === "all" ? PRODUCTS.length : PRODUCTS.filter(function(p){ return p.cat === c.key; }).length;
+  var b = document.createElement("button");
+  b.type = "button";
+  b.innerHTML = esc(c.label) + '<span class="n">' + n + "</span>";
+  b.setAttribute("aria-pressed", c.key === state.cat ? "true" : "false");
+  b.addEventListener("click", function(){
+    state.cat = c.key;
+    Array.prototype.forEach.call(tabsEl.children, function(x){ x.setAttribute("aria-pressed","false"); });
+    b.setAttribute("aria-pressed","true");
+    render();
+  });
+  tabsEl.appendChild(b);
+});
+
+/* grid */
+var gridEl = document.getElementById("grid");
+var emptyEl = document.getElementById("empty");
+var countEl = document.getElementById("result-count");
+
+function visibleProducts(){
+  var q = norm(state.query);
+  var list = PRODUCTS.filter(function(p){
+    if (state.cat !== "all" && p.cat !== state.cat) return false;
+    if (q && norm(p.name).indexOf(q) === -1) return false;
+    return true;
+  });
+  if (state.sort === "price-asc") list.sort(function(a,b){ return a.price - b.price; });
+  if (state.sort === "price-desc") list.sort(function(a,b){ return b.price - a.price; });
+  if (state.sort === "name") list.sort(function(a,b){ return a.name.localeCompare(b.name,"vi"); });
+  return list;
+}
+
+function render(){
+  var list = visibleProducts();
+  gridEl.innerHTML = list.map(function(p){
+    return '<article class="card">' +
+      '<div class="tile ' + p.cat + '"><span class="code">DM-' + String(p.id).replace("p","").padStart(3,"0") + '</span><svg viewBox="0 0 100 100" aria-hidden="true">' + ICONS[p.cat] + '</svg><span class="band"></span></div>' +
+      '<div class="body"><span class="cat">' + esc(CAT_LABEL[p.cat]) + "</span>" +
+      "<h3>" + esc(p.name) + "</h3>" +
+      '<div class="price">' + fmt(p.price) + " <small>đã gồm VAT</small></div>" +
+      '<button class="add" type="button" data-add="' + p.id + '">Thêm vào giỏ</button>' +
+      "</div></article>";
+  }).join("");
+  emptyEl.hidden = list.length > 0;
+  gridEl.style.display = list.length ? "" : "none";
+  countEl.innerHTML = "Hiển thị <b>" + list.length + "</b> / " + PRODUCTS.length + " sản phẩm" +
+    (state.query ? ' cho “' + esc(state.query) + '”' : "");
+}
+
+/* price table */
+document.getElementById("price-table").innerHTML = TABLE_ITEMS.map(function(p){
+  return "<tr><td>" + esc(p.name) + '</td><td class="p">' + fmt(p.price) +
+    '</td><td class="act"><button class="mini-add" type="button" data-add="' + p.id + '">Thêm</button></td></tr>';
+}).join("") +
+  '<tr><td>Máy hủy giấy A4 và thiết bị văn phòng khác</td><td class="p">Liên hệ</td>' +
+  '<td class="act"><a class="mini-add" style="display:inline-flex;align-items:center;text-decoration:none" href="https://zalo.me/0559005548" target="_blank" rel="noopener">Hỏi Zalo</a></td></tr>';
+
+/* search */
+var searchDesktop = document.getElementById("search-desktop");
+var searchMobile = document.getElementById("search-mobile");
+function onSearch(from, to){
+  state.query = from.value;
+  to.value = from.value;
+  render();
+}
+searchDesktop.addEventListener("input", function(){ onSearch(searchDesktop, searchMobile); });
+searchMobile.addEventListener("input", function(){ onSearch(searchMobile, searchDesktop); });
+document.getElementById("sort").addEventListener("change", function(e){ state.sort = e.target.value; render(); });
+document.getElementById("clear-search").addEventListener("click", function(){
+  state.query = ""; state.cat = "all";
+  searchDesktop.value = ""; searchMobile.value = "";
+  Array.prototype.forEach.call(tabsEl.children, function(x, i){ x.setAttribute("aria-pressed", i === 0 ? "true" : "false"); });
+  render();
+});
+
+/* toast */
+var toastEl = document.getElementById("toast"), toastTimer = null;
+function toast(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 2400);
+}
+
+/* cart */
+var drawer = document.getElementById("drawer"), overlay = document.getElementById("overlay");
+var cartBody = document.getElementById("cart-body"), cartFoot = document.getElementById("cart-foot");
+
+function cartCount(){ return Object.keys(cart).reduce(function(s,id){ return s + cart[id]; }, 0); }
+function cartTotal(){ return Object.keys(cart).reduce(function(s,id){ return s + byId[id].price * cart[id]; }, 0); }
+
+function renderCart(){
+  var ids = Object.keys(cart);
+  document.getElementById("cart-count").textContent = cartCount();
+  document.getElementById("cart-count-mobile").textContent = cartCount();
+  if (!ids.length){
+    cartBody.innerHTML = '<div class="cart-empty"><b>Giỏ hàng đang trống</b>Chọn sản phẩm trong catalogue rồi bấm “Thêm vào giỏ”.</div>';
+    cartFoot.hidden = true;
+    return;
+  }
+  cartFoot.hidden = false;
+  cartBody.innerHTML = ids.map(function(id){
+    var p = byId[id];
+    var thumb = '<div class="thumb-none">VPP<br>Đức Minh</div>';
+    return '<div class="cart-item">' + thumb +
+      "<div><h4>" + esc(p.name) + '</h4><span class="unit">' + fmt(p.price) + " / món</span><br>" +
+      '<span class="qty"><button type="button" data-dec="' + id + '" aria-label="Giảm số lượng">−</button>' +
+      "<span>" + cart[id] + '</span><button type="button" data-inc="' + id + '" aria-label="Tăng số lượng">+</button></span>' +
+      '<button class="remove" type="button" data-remove="' + id + '">Xóa khỏi giỏ</button></div>' +
+      '<div class="line-total">' + fmt(p.price * cart[id]) + "</div></div>";
+  }).join("");
+  document.getElementById("cart-total").textContent = fmt(cartTotal());
+}
+
+function addToCart(id, btn){
+  cart[id] = (cart[id] || 0) + 1;
+  renderCart();
+  toast("Đã thêm: " + byId[id].name);
+  if (btn){
+    var old = btn.textContent;
+    btn.textContent = "Đã thêm ✓";
+    btn.classList.add("added");
+    setTimeout(function(){ btn.textContent = old; btn.classList.remove("added"); }, 1200);
+  }
+}
+
+document.addEventListener("click", function(e){
+  var t = e.target.closest("[data-add],[data-inc],[data-dec],[data-remove]");
+  if (!t) return;
+  if (t.hasAttribute("data-add")) addToCart(t.getAttribute("data-add"), t);
+  if (t.hasAttribute("data-inc")){ cart[t.getAttribute("data-inc")]++; renderCart(); }
+  if (t.hasAttribute("data-dec")){
+    var id = t.getAttribute("data-dec");
+    cart[id]--; if (cart[id] <= 0) delete cart[id];
+    renderCart();
+  }
+  if (t.hasAttribute("data-remove")){ delete cart[t.getAttribute("data-remove")]; renderCart(); }
+});
+
+function openCart(){
+  drawer.classList.add("open"); overlay.classList.add("open");
+  drawer.setAttribute("aria-hidden","false");
+  document.getElementById("cart-close").focus();
+}
+function closeCart(){
+  drawer.classList.remove("open"); overlay.classList.remove("open");
+  drawer.setAttribute("aria-hidden","true");
+}
+document.getElementById("cart-open").addEventListener("click", openCart);
+document.getElementById("cart-open-mobile").addEventListener("click", openCart);
+document.getElementById("cart-close").addEventListener("click", closeCart);
+overlay.addEventListener("click", closeCart);
+document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeCart(); });
+
+function orderText(){
+  var lines = ["ĐƠN ĐẶT HÀNG — VĂN PHÒNG PHẨM ĐỨC MINH", ""];
+  Object.keys(cart).forEach(function(id, i){
+    var p = byId[id];
+    lines.push((i + 1) + ". " + p.name + " × " + cart[id] + " = " + fmt(p.price * cart[id]));
+  });
+  lines.push("", "Tổng cộng (đã gồm VAT): " + fmt(cartTotal()));
+  var note = document.getElementById("order-note").value.trim();
+  if (note) lines.push("Ghi chú: " + note);
+  lines.push("", "Nhờ shop xác nhận tồn kho, phí giao và thời gian giao giúp em. Cảm ơn shop!");
+  return lines.join("\n");
+}
+
+function copyOrder(done){
+  var text = orderText();
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+    done();
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, fallback);
+  } else fallback();
+}
+
+document.getElementById("copy-order").addEventListener("click", function(){
+  copyOrder(function(){ toast("Đã sao chép nội dung đơn — dán vào Zalo để gửi."); });
+});
+document.getElementById("send-zalo").addEventListener("click", function(){
+  copyOrder(function(){
+    toast("Đã sao chép đơn. Đang mở Zalo — dán nội dung vào khung chat nhé.");
+    window.open("https://zalo.me/0559005548", "_blank", "noopener");
+  });
+});
+
+render();
+renderCart();
+</script>
+</body>
+</html>
